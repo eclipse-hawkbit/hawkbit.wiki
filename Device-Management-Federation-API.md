@@ -180,6 +180,7 @@ Payload Template
 ```json
 {
 "actionId": long,
+"targetSecurityToken": String
 "softwareModules":[
     {
     "moduleId": long,
@@ -206,6 +207,7 @@ Payload Template
 ```json
 {
 "actionId":137,
+"targetSecurityToken":"bH7XXAprK1ChnLfKSdtlsp7NOlPnZAYY",
 "softwareModules":[
     {
     "moduleId":7,
