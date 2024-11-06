@@ -5,4 +5,4 @@
 
 # Concepts
 - [Authentication](concepts/authentication.md)
-- [Authorization](concepts/authorization.md)
+- [Authorization](authorization.md)

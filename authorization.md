@@ -1,14 +1,7 @@
----
-title: Authorization
-parent: Concepts
-weight: 52
----
-
 Authorization is handled separately for _Direct Device Integration (DDI) API_ and _Device Management Federation (DMF)
 API_ (where successful authentication includes full authorization) and _Management API_ and _UI_ which is based on
 Spring
 security [authorities](https://github.com/eclipse-hawkbit/hawkbit/blob/master/hawkbit-security-core/src/main/java/org/eclipse/hawkbit/im/authentication/SpPermission.java).
-<!--more-->
 
 However, keep in mind that hawkBit does not offer an off the shelf authentication provider to leverage these permissions
 and the underlying multi user/tenant capabilities of hawkBit but it supports authentication providers offering an OpenID

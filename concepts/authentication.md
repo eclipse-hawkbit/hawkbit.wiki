@@ -1,16 +1,8 @@
----
-title: Authentication
-parent: Concepts
-weight: 51
----
-
 A hawkBit update server can be accessed in four different ways:
 
 - _Direct Device Integration (DDI) API_ by **targets**.
 - _Management API_ by 3rd party **applications**.
 - _Device Management Federation (DMF) API_ by 3rd party **applications** through AMQP.
-
-<!--more-->
 
 ## DDI API Authentication Modes
 
