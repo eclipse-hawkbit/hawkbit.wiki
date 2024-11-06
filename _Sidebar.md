@@ -4,5 +4,5 @@
 - [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
 
 # Concepts
-- [Authentication](concepts/authentication.md)
-- [Authorization](authorization.md)
+- [Authentication](https://github.com/eclipse/hawkbit/wiki/concepts/authentication.md)
+- [Authorization](https://github.com/eclipse/hawkbit/wiki/authorization.md)
