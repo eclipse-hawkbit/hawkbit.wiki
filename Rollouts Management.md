@@ -1,9 +1,3 @@
----
-title: Rollout Management
-parent: Concepts
-weight: 54
----
-
 Software update operations in large scale IoT scenarios with hundreds of thousands of devices require special handling.
 <!--more-->
 

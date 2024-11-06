@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+  
+  
+  
+  
+   <html class="no-js"> 
+
+  <head lang="en-us">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=10" />
+    <title>Rest-Apis - Eclipse hawkBit</title>
+    <meta name="generator" content="Hugo 0.124.1">
+
+    
+    <meta name="description" content="IoT. Update. Device.">
+    
+    <link rel="canonical" href="https://eclipse.dev/hawkbit/rest-api/">
+    
+    <meta name="author" content="The Eclipse hawkBit Project">
+    
+
+    <meta property="og:url" content="https://eclipse.dev/hawkbit/rest-api/">
+    <meta property="og:title" content="Eclipse hawkBit">
+    <meta property="og:image" content="https://eclipse.dev/hawkbit/images/hawkbit_icon.png">
+    <meta name="apple-mobile-web-app-title" content="Eclipse hawkBit">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    
+
+    <link rel="shortcut icon" type="image/x-icon" href="https://eclipse.dev/hawkbit/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="https://eclipse.dev/hawkbit/images/favicon.ico">
+
+    <style>
+      @font-face {
+        font-family: 'Icon';
+        src: url('https://eclipse.dev/hawkbit/fonts/icon.eot?52m981');
+        src: url('https://eclipse.dev/hawkbit/fonts/icon.eot#iefix52m981')
+               format('embedded-opentype'),
+             url('https://eclipse.dev/hawkbit/fonts/icon.woff?52m981')
+               format('woff'),
+             url('https://eclipse.dev/hawkbit/fonts/icon.ttf?52m981')
+               format('truetype'),
+             url('https://eclipse.dev/hawkbit/fonts/icon.svg?52m981#icon')
+               format('svg');
+        font-weight: normal;
+        font-style: normal;
+      }
+    </style>
+
+    <link rel="stylesheet" href="https://eclipse.dev/hawkbit/stylesheets/application.css">
+    <link rel="stylesheet" href="https://eclipse.dev/hawkbit/stylesheets/temporary.css">
+    <link rel="stylesheet" href="https://eclipse.dev/hawkbit/stylesheets/palettes.css">
+    <link rel="stylesheet" href="https://eclipse.dev/hawkbit/stylesheets/highlight/highlight.css">
+
+    
+    
+    
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Ubuntu:400,700|Ubuntu&#43;Mono">
+    <style>
+      body, input {
+        font-family: 'Ubuntu', Helvetica, Arial, sans-serif;
+      }
+      pre, code {
+        font-family: 'Ubuntu Mono', 'Courier New', 'Courier', monospace;
+      }
+    </style>
+
+    
+    <link rel="stylesheet" href="https://eclipse.dev/hawkbit/css/hawkbit.css">
+    
+    <link rel="stylesheet" href="//www.eclipse.org/eclipse.org-common/themes/solstice/public/stylesheets/vendor/cookieconsent/cookieconsent.min.css">
+    
+    <script src="https://eclipse.dev/hawkbit/javascripts/modernizr.js"></script>
+    <script src="//www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/vendor/cookieconsent/default.min.js"></script>
+
+    
+    <link href="%7balternate%20%7brss%20application/rss&#43;xml%20%20index%20alternate%20%20false%20false%20true%20false%20false%20false%20false%200%7d%20/hawkbit/rest-api/index.xml%20https://eclipse.dev/hawkbit/rest-api/index.xml%7d" rel="alternate" type="application/rss+xml" title="Eclipse hawkBit" />
+    <link href="%7balternate%20%7brss%20application/rss&#43;xml%20%20index%20alternate%20%20false%20false%20true%20false%20false%20false%20false%200%7d%20/hawkbit/rest-api/index.xml%20https://eclipse.dev/hawkbit/rest-api/index.xml%7d" rel="feed" type="application/rss+xml" title="Eclipse hawkBit" />
+    
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
+  </head>
+  <body class="palette-primary-deep-purple palette-accent-light-green">
+
+
+
+  
+  
+
+
+<div class="backdrop">
+	<div class="backdrop-paper"></div>
+</div>
+
+<input class="toggle" type="checkbox" id="toggle-drawer">
+<input class="toggle" type="checkbox" id="toggle-search">
+<label class="toggle-button overlay" for="toggle-drawer"></label>
+
+<header class="header">
+	<nav aria-label="Header">
+  <div class="bar default">
+    <div class="button button-menu" role="button" aria-label="Menu">
+      <label class="toggle-button icon icon-menu" for="toggle-drawer">
+        <span></span>
+      </label>
+    </div>
+    <div class="stretch">
+      <div class="title">
+        Rest-Apis
+      </div>
+    </div>
+
+    
+
+    
+    <div class="button button-github" role="button" aria-label="GitHub">
+      <a href="https://github.com/eclipse/hawkbit" title="@eclipse/hawkbit on GitHub" target="_blank" class="toggle-button icon icon-github"></a>
+    </div>
+    
+
+    
+    <div class="button button-github" role="button" aria-label="Gitter">
+      <a href="https://gitter.im/eclipse/hawkbit" title="@eclipse/hawkbit on Gitter" target="_blank" class="toggle-button icon fab fa-gitter"></a>
+    </div>
+    
+
+    
+    <div class="button button-github" role="button" aria-label="Docker">
+      <a href="https://hub.docker.com/u/hawkbit" title="hawkbit on Docker Hub" target="_blank" class="toggle-button icon fab fa-docker"></a>
+    </div>
+    
+    
+        
+  </div>
+  <div class="bar search">
+    <div class="button button-close" role="button" aria-label="Close">
+      <label class="toggle-button icon icon-back" for="toggle-search"></label>
+    </div>
+    <div class="stretch">
+      <div class="field">
+        <input class="query" type="text" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck>
+      </div>
+    </div>
+    <div class="button button-reset" role="button" aria-label="Search">
+      <button class="toggle-button icon icon-close" id="reset-search"></button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="main">
+	<div class="drawer">
+		<nav aria-label="Navigation">
+  <a href="https://eclipse.dev/hawkbit/" class="project">
+    <div class="banner">
+      
+        <div class="logo">
+          <img src="https://eclipse.dev/hawkbit/images/hawkbit_icon.png">
+        </div>
+      
+      <div class="name">
+        <strong>Eclipse hawkBit&trade; </strong>
+        
+          <br>
+          eclipse-hawkbit/hawkbit
+        
+      </div>
+    </div>
+  </a>
+
+  <div class="scrollable">
+    <div class="wrapper">
+      
+        <ul class="repo">
+          <li class="repo-download">
+            <a href="https://hawkbit.eclipseprojects.io" target="_blank" title="hawkBit Sandbox" data-action="sandbox">
+              <i class="fas fa-desktop"></i> &nbsp; Sandbox
+            </a>
+          </li>
+          <li class="repo-stars">
+            <a href="https://github.com/eclipse-hawkbit/hawkbit/stargazers" target="_blank" title="Stargazers" data-action="star">
+              <i class="icon icon-star"></i> Stars
+              <span class="count">&ndash;</span>
+            </a>
+          </li>
+        </ul>
+        <hr>
+      
+
+      <div class="toc">
+        
+        <ul>
+          
+
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="What is hawkBit" href="/hawkbit/whatishawkbit/">
+	
+	What is hawkBit
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Getting started" href="/hawkbit/gettingstarted/">
+	
+	Getting started
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Guides" href="/hawkbit/guides/">
+	
+	Guides
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Features" href="/hawkbit/features/">
+	
+	Features
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Concepts" href="/hawkbit/concepts/">
+	
+	Concepts
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Architecture" href="/hawkbit/architecture/">
+	
+	Architecture
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Management UI" href="/hawkbit/ui/">
+	
+	Management UI
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="APIs" href="/hawkbit/apis/">
+	
+	APIs
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Release notes" href="/hawkbit/release-notes/">
+	
+	Release notes
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Blog" href="/hawkbit/blog/">
+	
+	Blog
+</a>
+
+
+  
+</li>
+
+
+
+<li>
+  
+    
+
+
+
+<a  title="Community" href="/hawkbit/community/">
+	
+	Community
+</a>
+
+
+  
+</li>
+
+
+        </ul>
+        
+
+        
+        <hr>
+
+        <ul>
+          <li>
+            <a href="https://circleci.com/gh/eclipse/hawkbit" title="Circle CI Status" target="_blank">
+              <img src="https://circleci.com/gh/eclipse/hawkbit.svg?style=shield" />
+            </a>
+          </li>
+          <li>
+            <a href="https://sonarcloud.io/organizations/bosch-iot-rollouts/projects?sort=name" title="Sonarcloud Status" target="_blank">
+              <img src="https://sonarcloud.io/api/project_badges/measure?project=org.eclipse.hawkbit%3Ahawkbit-parent&metric=alert_status" />
+            </a>
+          </li>
+          <li>
+            <a href="https://maven-badges.herokuapp.com/maven-central/org.eclipse.hawkbit/hawkbit-parent" title="Maven Central Status" target="_blank">
+              <img src="https://maven-badges.herokuapp.com/maven-central/org.eclipse.hawkbit/hawkbit-parent/badge.svg" />
+            </a>
+          </li>
+          <li>
+            <a href="https://gitter.im/eclipse/hawkbit?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge" title="Chat on Gitter" target="_blank">
+              <img src="https://badges.gitter.im/eclipse/hawkbit.svg" />
+            </a>
+          </li>
+        </ul>
+        
+      </div>
+    </div>
+  </div>
+</nav>
+
+	</div>
+
+	<article class="article">
+		<div class="wrapper">
+			<h1>Pages in Rest-Apis</h1>
+
+			
+			<a href="https://eclipse.dev/hawkbit/rest-api/ddi/" title="">
+				<h2></h2>
+			</a>
+
+			<br>
+			<!DOCTYPE html> hawkBit REST APIs DDI Root ControllerputSet offline assigned versionputFeedback channel for the config data actionpostFeedback channel for the DeploymentBase actionpostFeedback channel for actions waiting for confirmationpostInterface to deactivate auto-confirmation for a specific controllerpostInterface to activate auto-confirmation for a specific devicepostFeedback channel for cancel actionsgetRoot resource for an individual TargetgetReturn all artifacts of a given software module and targetgetArtifact downloadgetMD5 checksum downloadgetPreviously installed actiongetResource for software module (Deployment Base)getResource to request confirmation specific information for the controllergetConfirmation status of an actiongetCancel an actionAPI docs by RedoclyhawkBit REST APIs (v1)Download OpenAPI specification:Download <br><a href="https://eclipse.dev/hawkbit/rest-api/ddi/">[...]</a>
+
+			<hr>
+			
+			<a href="https://eclipse.dev/hawkbit/rest-api/mgmt/" title="">
+				<h2></h2>
+			</a>
+
+			<br>
+			<!DOCTYPE html> hawkBit REST APIs Distribution SetsgetReturn single Distribution SetputUpdate Distribution SetdelDelete Distribution Set by IdgetReturn single meta data value for a specific key of a Distribution SetputUpdate single meta data value of a distribution setdelDelete a single meta data entry from the distribution setgetReturn all Distribution SetspostCreates new Distribution SetsgetReturn meta data for Distribution SetpostCreate a list of meta data for a specific distribution setpostInvalidate a distribution setgetReturn assigned targets to a specific distribution setpostAssigning multiple targets to a single distribution setgetReturn the assigned software modules of a specific distribution setpostAssign a list of software modules to a distribution setgetReturn Rollouts, Actions and Auto Assignments counts by Status for Distribution SetgetReturn Rollouts count by status for Distribution SetgetReturn Auto Assignments count for Distribution SetgetReturn Actions count by status for Distribution SetgetReturn installed targets to a specific distribution setgetReturn target filter queries that have the given distribution set as auto assign DSdelDelete the assignment of the software module from the distribution setTargetsgetReturn target by idputUpdate target by iddelDelete target by idgetReturn single metadata value for a specific key of a targetputUpdates a single meta data value of a targetdelDeletes a single meta data entry from a targetgetReturn action by id of a specific targetputSwitch an action from soft to forceddelCancel action for a specific targetgetReturn all targetspostCreate target(s)postAssign target type to a targetdelUnassign target type from target. <br><a href="https://eclipse.dev/hawkbit/rest-api/mgmt/">[...]</a>
+
+			<hr>
+			
+
+			<aside class="copyright" role="note">
+  <div class="logo">
+    <a href="https://www.eclipse.org" target="_blank">
+      <img src="/hawkbit/images/eclipse_foundation_logo.png" />
+    </a>
+  </div>
+  <p class="notice">
+    
+    &copy; 2024 The Eclipse hawkBit Project &ndash;
+    
+    Documentation built with
+    <a href="https://www.gohugo.io" target="_blank">Hugo</a>
+    using the
+    <a href="http://github.com/digitalcraftsman/hugo-material-docs" target="_blank">Material</a> theme.
+  </p>
+  <p class="quickLinks">
+    <a href="http://www.eclipse.org/legal/privacy.php" target="_blank">
+      &gt; Privacy Policy
+    </a>
+    <a href="http://www.eclipse.org/legal/termsofuse.php" target="_blank">
+      &gt; Terms of Use
+    </a>
+    <a href="http://www.eclipse.org/legal/copyright.php" target="_blank">
+      &gt; Copyright Agent
+    </a>
+    <a href="http://www.eclipse.org/legal" target="_blank">
+      &gt; Legal
+    </a>
+    <a href="https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt" target="_blank">
+      &gt; License
+    </a>
+  </p>
+</aside>
+
+		</div>
+	</article>
+
+	<div class="results" role="status" aria-live="polite">
+		<div class="scrollable">
+			<div class="wrapper">
+				<div class="meta"></div>
+				<div class="list"></div>
+			</div>
+		</div>
+	</div>
+</main>
+
+    <script>
+    
+      var base_url = 'https:\/\/eclipse.dev\/hawkbit\/';
+      var repo_id  = 'eclipse-hawkbit\/hawkbit';
+    
+    </script>
+
+    <script src="https://eclipse.dev/hawkbit/javascripts/application.js"></script>
+    
+
+    <script>
+      /* Add headers to scrollspy */
+      var headers   = document.getElementsByTagName("h2");
+      var scrollspy = document.getElementById('scrollspy');
+
+      if(scrollspy) {
+          if(headers.length > 0) {
+              for(var i = 0; i < headers.length; i++) {
+                  var li = document.createElement("li");
+                  li.setAttribute("class", "anchor");
+
+                  var a  = document.createElement("a");
+                  if(!headers[i].id)
+                      a.setAttribute("href", headers[i].parentNode.href);
+                  else
+                      a.setAttribute("href", "#" + headers[i].id);
+                  a.setAttribute("title", headers[i].innerHTML);
+                  a.innerHTML = headers[i].innerHTML;
+
+                  li.appendChild(a);
+                  scrollspy.appendChild(li);
+              }
+          } else {
+              scrollspy.parentElement.removeChild(scrollspy)
+          }
+
+
+        /* Add permanent link next to the headers */
+          var headers = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+
+        for(var i = 0; i < headers.length; i++) {
+            var a = document.createElement("a");
+            a.setAttribute("class", "headerlink");
+            a.setAttribute("href", "#" + headers[i].id);
+            a.setAttribute("title", "Permanent link");
+            a.innerHTML = "#";
+            headers[i].appendChild(a);
+        }
+      }
+    </script>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.8.0/highlight.min.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+  </body>
+</html>

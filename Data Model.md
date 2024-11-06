@@ -1,9 +1,3 @@
----
-title: Data Model
-parent: Concepts
-weight: 53
----
-
 The hawkBit data model was designed to have enough flexibility to define complex software structures (e.g. operating
 system, runtimes, apps, different kind of artifacts) on one side and simplicity compared to the capabilities of a full
 blown configuration management on the other.
